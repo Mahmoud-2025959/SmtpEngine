@@ -1,0 +1,35 @@
+﻿{
+    "messageId":  "977ed678-faed-4d74-b91c-ffa87fd84063",
+    "status":  "Rejected",
+    "statusDescription":  "Permanently rejected by the SMTP server; not retried automatically.",
+    "isFinal":  true,
+    "attemptCount":  1,
+    "lastSmtpCode":  550,
+    "lastErrorCategory":  "Permanent",
+    "lastError":  "All recipients were permanently refused.",
+    "createdAtUtc":  "2026-12-03T09:21:10.6753241Z",
+    "acceptedAtUtc":  null,
+    "nextAttemptAtUtc":  null,
+    "recipients":  [
+                       {
+                           "address":  "gone@example.test",
+                           "kind":  "To",
+                           "status":  "Rejected",
+                           "lastSmtpCode":  550,
+                           "lastSmtpResponse":  "5.1.1 Mailbox unavailable"
+                       }
+                   ],
+    "attempts":  [
+                     {
+                         "attemptNumber":  1,
+                         "startedAtUtc":  "2026-12-03T09:21:10.95726Z",
+                         "completedAtUtc":  "2026-12-03T09:21:11.1024506Z",
+                         "durationMilliseconds":  145,
+                         "outcome":  "Rejected",
+                         "errorCategory":  "Permanent",
+                         "smtpCode":  550,
+                         "smtpResponse":  "5.1.1 Mailbox unavailable",
+                         "commitPointReached":  false
+                     }
+                 ]
+}

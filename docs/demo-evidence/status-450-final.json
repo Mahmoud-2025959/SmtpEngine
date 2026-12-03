@@ -1,0 +1,46 @@
+﻿{
+    "messageId":  "0a20a99d-daaa-4bde-87b9-0c1ec7803cba",
+    "status":  "Accepted",
+    "statusDescription":  "Accepted by the SMTP server. This confirms hand-off to the server, not delivery to the recipient\u0027s inbox.",
+    "isFinal":  true,
+    "attemptCount":  2,
+    "lastSmtpCode":  250,
+    "lastErrorCategory":  "None",
+    "lastError":  null,
+    "createdAtUtc":  "2026-12-03T09:21:04.3629196Z",
+    "acceptedAtUtc":  "2026-12-03T09:21:10.2002176Z",
+    "nextAttemptAtUtc":  null,
+    "recipients":  [
+                       {
+                           "address":  "busy@example.test",
+                           "kind":  "To",
+                           "status":  "Accepted",
+                           "lastSmtpCode":  250,
+                           "lastSmtpResponse":  "2.1.5 Recipient OK"
+                       }
+                   ],
+    "attempts":  [
+                     {
+                         "attemptNumber":  1,
+                         "startedAtUtc":  "2026-12-03T09:21:04.6387176Z",
+                         "completedAtUtc":  "2026-12-03T09:21:04.8091387Z",
+                         "durationMilliseconds":  170,
+                         "outcome":  "TransientFailure",
+                         "errorCategory":  "Transient",
+                         "smtpCode":  450,
+                         "smtpResponse":  "4.2.0 Mailbox busy, try again later",
+                         "commitPointReached":  true
+                     },
+                     {
+                         "attemptNumber":  2,
+                         "startedAtUtc":  "2026-12-03T09:21:10.1572695Z",
+                         "completedAtUtc":  "2026-12-03T09:21:10.2002176Z",
+                         "durationMilliseconds":  42,
+                         "outcome":  "Accepted",
+                         "errorCategory":  "None",
+                         "smtpCode":  250,
+                         "smtpResponse":  "2.0.0 OK queued as FAKE000002",
+                         "commitPointReached":  true
+                     }
+                 ]
+}

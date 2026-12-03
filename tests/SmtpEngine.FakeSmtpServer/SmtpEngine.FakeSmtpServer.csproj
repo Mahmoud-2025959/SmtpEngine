@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Scriptable fake SMTP server used by the automated tests and for the live demonstration
+    (simulate 450 / 550 / connection loss during DATA, STARTTLS with a self-signed certificate, AUTH validation).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SmtpEngine.FakeSmtpServer</RootNamespace>
+  </PropertyGroup>
+</Project>

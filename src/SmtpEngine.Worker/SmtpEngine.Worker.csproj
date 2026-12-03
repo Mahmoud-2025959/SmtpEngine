@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Background delivery worker. Run several instances to scale out: claiming is atomic in the database. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SmtpEngine.Worker</RootNamespace>
+    <UserSecretsId>smtp-engine-api-7f3c2a</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SmtpEngine.Application\SmtpEngine.Application.csproj" />
+    <ProjectReference Include="..\SmtpEngine.Infrastructure\SmtpEngine.Infrastructure.csproj" />
+    <ProjectReference Include="..\SmtpEngine.Persistence\SmtpEngine.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

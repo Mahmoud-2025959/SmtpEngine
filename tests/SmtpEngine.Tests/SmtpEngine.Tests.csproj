@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SmtpEngine.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SmtpEngine.Domain\SmtpEngine.Domain.csproj" />
+    <ProjectReference Include="..\..\src\SmtpEngine.Application\SmtpEngine.Application.csproj" />
+    <ProjectReference Include="..\..\src\SmtpEngine.Infrastructure\SmtpEngine.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\SmtpEngine.Persistence\SmtpEngine.Persistence.csproj" />
+    <ProjectReference Include="..\SmtpEngine.FakeSmtpServer\SmtpEngine.FakeSmtpServer.csproj" />
+  </ItemGroup>
+</Project>

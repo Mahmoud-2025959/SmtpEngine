@@ -1,0 +1,29 @@
+﻿Database provider: SqlServer
+PASS  API started, database migrated, /health = 200  
+PASS  Five fake SMTP servers listening (pins read)  
+PASS  Configurations created (password never returned)  
+PASS  Validate: STARTTLS + AUTH LOGIN succeeded  
+PASS  Transcript redacts credentials  
+PASS  Validate: AUTH PLAIN succeeded and redacted  
+PASS  Validate: wrong password -> 535 Authentication  
+PASS  HTML + attachment accepted (status Accepted, not Delivered)  
+PASS  Send transcript shows MAIL/RCPT/DATA/250  
+PASS  Arabic/UTF-8 message accepted  
+PASS  450 -> RetryScheduled with next attempt time  
+PASS  Worker picked up the scheduled retry -> Accepted after 2 attempts  
+PASS  550 -> Rejected, Permanent, single attempt, never retried  
+PASS  Drop after end-of-data -> Unknown (commit point reached), no auto retry  
+PASS  Manual retry of Unknown without confirmation -> 409  
+PASS  Manual retry with acceptPossibleDuplicate=true -> requeued  
+PASS  Header injection -> 400  
+PASS  Bulk 40 messages all Accepted (40/40)  
+PASS  Each bulk message exactly one attempt (no duplicate processing)  
+PASS  Messages processed by more than one worker process (2: 19 / 21)  
+PASS  Workers reuse SMTP connections (max per worker: opened 7, reused 18)  
+PASS  Config API exposes hasPassword only  
+PASS  API/worker logs contain no password (plain or base64)  
+Stored password column sample: v1:k1:AIA7RBs2EAym6o3QeR...
+PASS  Database stores AES-GCM ciphertext (v1:k1:...)  
+PASS  Monitoring summary counts accepted / rejected / unknown  
+PASS  Search filter by recipient + status works  
+RESULT: 26 passed, 0 failed

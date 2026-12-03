@@ -1,0 +1,352 @@
+### SMTP Engine – demo requests (VS Code REST Client / Rider / Visual Studio)
+@baseUrl = https://localhost:7180
+@adminKey = dev-admin-key-change-me
+@senderKey = dev-sender-key-change-me
+# Paste the certificate pin printed by the fake SMTP server:
+@pin = REPLACE_WITH_PIN_FROM_FAKE_SERVER
+@configId = REPLACE_WITH_CONFIGURATION_ID
+@messageId = REPLACE_WITH_MESSAGE_ID
+
+### 1. Create a configuration for the local fake server (STARTTLS + AUTH LOGIN, pinned self-signed certificate)
+POST {{baseUrl}}/api/smtp-configurations
+X-Api-Key: {{adminKey}}
+Content-Type: application/json
+
+{
+  "name": "fake-local",
+  "host": "localhost",
+  "port": 2525,
+  "tlsMode": "StartTls",
+  "authMechanism": "Login",
+  "username": "demo",
+  "password": "demo-password",
+  "senderAddress": "engine@smtp-engine.local",
+  "senderDisplayName": "SMTP Engine Demo",
+  "connectionTimeoutSeconds": 10,
+  "commandTimeoutSeconds": 30,
+  "maxConcurrentConnections": 4,
+  "maxMessagesPerMinute": 600,
+  "pinnedCertificateThumbprint": "{{pin}}"
+}
+
+### 2. Validate it – returns the redacted SMTP conversation
+POST {{baseUrl}}/api/smtp-configurations/{{configId}}/validate
+X-Api-Key: {{adminKey}}
+
+### 2b. Gmail example (app password) – real provider
+POST {{baseUrl}}/api/smtp-configurations
+X-Api-Key: {{adminKey}}
+Content-Type: application/json
+
+{
+  "name": "gmail",
+  "host": "smtp.gmail.com",
+  "port": 587,
+  "tlsMode": "StartTls",
+  "authMechanism": "Plain",
+  "username": "your.account@gmail.com",
+  "password": "your-16-char-app-password",
+  "senderAddress": "your.account@gmail.com",
+  "maxConcurrentConnections": 2,
+  "maxMessagesPerMinute": 20
+}
+
+### 3. HTML + plain text + PDF attachment + inline image
+POST {{baseUrl}}/api/emails
+X-Api-Key: {{senderKey}}
+Content-Type: application/json
+
+{
+  "smtpConfigurationId": "{{configId}}",
+  "to": [ { "address": "alice@example.test", "name": "Alice" } ],
+  "cc": [ { "address": "bob@example.test" } ],
+  "bcc": [ { "address": "audit@example.test" } ],
+  "subject": "Monthly report (HTML + attachment)",
+  "textBody": "Please find the report attached.",
+  "htmlBody": "<h2>Monthly report</h2><p>Please find the report attached.</p><img src=\"cid:logo\">",
+  "attachments": [
+    { "fileName": "report.pdf", "contentType": "application/pdf", "content": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBvYmo8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj5lbmRvYmoKdHJhaWxlcjw8L1Jvb3QgMSAwIFI+PgolJUVPRgo=" },
+    { "fileName": "logo.png", "contentType": "image/png", "content": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "isInline": true, "contentId": "logo" }
+  ],
+  "headers": { "X-Campaign-Id": "demo-2026-12" },
+  "idempotencyKey": "demo-html-attachment-1"
+}
+
+### 4. Arabic / UTF-8
+POST {{baseUrl}}/api/emails
+X-Api-Key: {{senderKey}}
+Content-Type: application/json
+
+{
+  "smtpConfigurationId": "{{configId}}",
+  "from": { "address": "engine@smtp-engine.local", "name": "محرك البريد" },
+  "to": [ { "address": "mahmoud@example.test", "name": "محمود كمال" } ],
+  "subject": "تقرير المشروع الشهري – ديسمبر ٢٠٢٦",
+  "textBody": "مرحباً، هذه رسالة تجريبية باللغة العربية.",
+  "htmlBody": "<div dir=\"rtl\"><h2>مرحباً</h2><p>هذه رسالة <b>تجريبية</b> باللغة العربية.</p></div>",
+  "attachments": [ { "fileName": "ملاحظات.txt", "contentType": "text/plain", "content": "2YXYrdiq2YjZiSDYp9mE2YXYsdmB2YIg4oCTIGF0dGFjaG1lbnQgY29udGVudA==" } ]
+}
+
+### 5. Status (Accepted = accepted by the SMTP server, not inbox delivery)
+GET {{baseUrl}}/api/emails/{{messageId}}
+X-Api-Key: {{senderKey}}
+
+### 6. Attempts with the redacted transcript
+GET {{baseUrl}}/api/emails/{{messageId}}/attempts?includeTranscript=true
+X-Api-Key: {{adminKey}}
+
+### 7. Header injection attempt → 400 with the validation errors
+POST {{baseUrl}}/api/emails
+X-Api-Key: {{senderKey}}
+Content-Type: application/json
+
+{
+  "smtpConfigurationId": "{{configId}}",
+  "to": [ { "address": "victim@example.test" } ],
+  "subject": "Hello\r\nBcc: attacker@evil.test",
+  "textBody": "x"
+}
+
+### 8. Manual retry (Unknown requires acceptPossibleDuplicate=true)
+POST {{baseUrl}}/api/emails/{{messageId}}/retry?acceptPossibleDuplicate=true
+X-Api-Key: {{adminKey}}
+
+### 9. Cancel a queued message
+POST {{baseUrl}}/api/emails/{{messageId}}/cancel
+X-Api-Key: {{senderKey}}
+
+### 10. Bulk (multiple workers demo)
+POST {{baseUrl}}/api/emails/bulk
+X-Api-Key: {{senderKey}}
+Content-Type: application/json
+
+[
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk01@example.test"
+      }
+    ],
+    "subject": "Bulk message 01",
+    "textBody": "Bulk body 1"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk02@example.test"
+      }
+    ],
+    "subject": "Bulk message 02",
+    "textBody": "Bulk body 2"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk03@example.test"
+      }
+    ],
+    "subject": "Bulk message 03",
+    "textBody": "Bulk body 3"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk04@example.test"
+      }
+    ],
+    "subject": "Bulk message 04",
+    "textBody": "Bulk body 4"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk05@example.test"
+      }
+    ],
+    "subject": "Bulk message 05",
+    "textBody": "Bulk body 5"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk06@example.test"
+      }
+    ],
+    "subject": "Bulk message 06",
+    "textBody": "Bulk body 6"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk07@example.test"
+      }
+    ],
+    "subject": "Bulk message 07",
+    "textBody": "Bulk body 7"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk08@example.test"
+      }
+    ],
+    "subject": "Bulk message 08",
+    "textBody": "Bulk body 8"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk09@example.test"
+      }
+    ],
+    "subject": "Bulk message 09",
+    "textBody": "Bulk body 9"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk10@example.test"
+      }
+    ],
+    "subject": "Bulk message 10",
+    "textBody": "Bulk body 10"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk11@example.test"
+      }
+    ],
+    "subject": "Bulk message 11",
+    "textBody": "Bulk body 11"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk12@example.test"
+      }
+    ],
+    "subject": "Bulk message 12",
+    "textBody": "Bulk body 12"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk13@example.test"
+      }
+    ],
+    "subject": "Bulk message 13",
+    "textBody": "Bulk body 13"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk14@example.test"
+      }
+    ],
+    "subject": "Bulk message 14",
+    "textBody": "Bulk body 14"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk15@example.test"
+      }
+    ],
+    "subject": "Bulk message 15",
+    "textBody": "Bulk body 15"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk16@example.test"
+      }
+    ],
+    "subject": "Bulk message 16",
+    "textBody": "Bulk body 16"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk17@example.test"
+      }
+    ],
+    "subject": "Bulk message 17",
+    "textBody": "Bulk body 17"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk18@example.test"
+      }
+    ],
+    "subject": "Bulk message 18",
+    "textBody": "Bulk body 18"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk19@example.test"
+      }
+    ],
+    "subject": "Bulk message 19",
+    "textBody": "Bulk body 19"
+  },
+  {
+    "smtpConfigurationId": "{{configId}}",
+    "to": [
+      {
+        "address": "bulk20@example.test"
+      }
+    ],
+    "subject": "Bulk message 20",
+    "textBody": "Bulk body 20"
+  }
+]
+
+### 11. Search
+GET {{baseUrl}}/api/emails?status=Accepted&pageSize=50
+X-Api-Key: {{adminKey}}
+
+### 12. Dead letters
+GET {{baseUrl}}/api/dead-letters
+X-Api-Key: {{adminKey}}
+
+### 13. Monitoring
+GET {{baseUrl}}/api/monitoring/summary
+X-Api-Key: {{adminKey}}
+
+###
+GET {{baseUrl}}/api/monitoring/response-codes
+X-Api-Key: {{adminKey}}
+
+###
+GET {{baseUrl}}/api/monitoring/configuration-health
+X-Api-Key: {{adminKey}}
+
+###
+GET {{baseUrl}}/api/monitoring/connection-pool
+X-Api-Key: {{adminKey}}
+
+### 14. Audit log
+GET {{baseUrl}}/api/audit-logs?pageSize=100
+X-Api-Key: {{adminKey}}

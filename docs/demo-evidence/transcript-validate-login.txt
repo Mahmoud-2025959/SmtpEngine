@@ -1,0 +1,29 @@
+﻿[0000.005s] *  Connecting to localhost:2525 (StartTls)
+[0000.120s] S: 220 fake.smtp.local ESMTP FakeSmtpServer ready
+[0000.125s] C: EHLO desktop-o516mlp
+[0000.140s] S: 250-fake.smtp.local greets desktop-o516mlp
+[0000.140s] S: 250-PIPELINING
+[0000.140s] S: 250-SIZE 10485760
+[0000.140s] S: 250-8BITMIME
+[0000.140s] S: 250-ENHANCEDSTATUSCODES
+[0000.140s] S: 250-STARTTLS
+[0000.140s] S: 250 AUTH PLAIN LOGIN
+[0000.143s] C: STARTTLS
+[0000.155s] S: 220 2.0.0 Ready to start TLS
+[0000.325s] *  TLS established (Tls13, TLS_AES_256_GCM_SHA384); certificate subject: CN=localhost
+[0000.325s] C: EHLO desktop-o516mlp
+[0000.334s] S: 250-fake.smtp.local greets desktop-o516mlp
+[0000.334s] S: 250-PIPELINING
+[0000.334s] S: 250-SIZE 10485760
+[0000.335s] S: 250-8BITMIME
+[0000.335s] S: 250-ENHANCEDSTATUSCODES
+[0000.335s] S: 250 AUTH PLAIN LOGIN
+[0000.339s] C: AUTH LOGIN
+[0000.346s] S: 334 VXNlcm5hbWU6
+[0000.346s] C: <redacted>
+[0000.349s] S: 334 UGFzc3dvcmQ6
+[0000.350s] C: <redacted>
+[0000.374s] S: 235 2.7.0 Authentication successful
+[0000.377s] C: QUIT
+[0000.381s] S: 221 2.0.0 Bye
+

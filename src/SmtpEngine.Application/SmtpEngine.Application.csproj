@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SmtpEngine.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Microsoft.Extensions.* (Options, Logging, DI abstractions) come from the shared framework, no NuGet needed. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SmtpEngine.Domain\SmtpEngine.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SmtpEngine.Tests" />
+  </ItemGroup>
+</Project>

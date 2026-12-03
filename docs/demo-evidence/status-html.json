@@ -1,0 +1,42 @@
+﻿{
+    "messageId":  "3d0959be-b217-472e-b3f4-8f821c4b8c8b",
+    "status":  "Accepted",
+    "statusDescription":  "Accepted by the SMTP server. This confirms hand-off to the server, not delivery to the recipient\u0027s inbox.",
+    "isFinal":  true,
+    "attemptCount":  1,
+    "lastSmtpCode":  250,
+    "lastErrorCategory":  "None",
+    "lastError":  null,
+    "createdAtUtc":  "2026-12-03T09:20:58.8913076Z",
+    "acceptedAtUtc":  "2026-12-03T09:21:01.4918747Z",
+    "nextAttemptAtUtc":  null,
+    "recipients":  [
+                       {
+                           "address":  "alice@example.test",
+                           "kind":  "To",
+                           "status":  "Accepted",
+                           "lastSmtpCode":  250,
+                           "lastSmtpResponse":  "2.1.5 Recipient OK"
+                       },
+                       {
+                           "address":  "audit@example.test",
+                           "kind":  "Bcc",
+                           "status":  "Accepted",
+                           "lastSmtpCode":  250,
+                           "lastSmtpResponse":  "2.1.5 Recipient OK"
+                       }
+                   ],
+    "attempts":  [
+                     {
+                         "attemptNumber":  1,
+                         "startedAtUtc":  "2026-12-03T09:21:00.7868218Z",
+                         "completedAtUtc":  "2026-12-03T09:21:01.4918747Z",
+                         "durationMilliseconds":  705,
+                         "outcome":  "Accepted",
+                         "errorCategory":  "None",
+                         "smtpCode":  250,
+                         "smtpResponse":  "2.0.0 OK queued as FAKE000001",
+                         "commitPointReached":  true
+                     }
+                 ]
+}

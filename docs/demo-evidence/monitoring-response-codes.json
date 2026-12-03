@@ -1,0 +1,22 @@
+﻿[
+    {
+        "smtpCode":  250,
+        "category":  "None",
+        "count":  43
+    },
+    {
+        "smtpCode":  null,
+        "category":  "UnknownOutcome",
+        "count":  2
+    },
+    {
+        "smtpCode":  450,
+        "category":  "Transient",
+        "count":  1
+    },
+    {
+        "smtpCode":  550,
+        "category":  "Permanent",
+        "count":  1
+    }
+]

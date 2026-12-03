@@ -1,0 +1,38 @@
+﻿[0000.017s] *  Connecting to localhost:2525 (StartTls)
+[0000.050s] S: 220 fake.smtp.local ESMTP FakeSmtpServer ready
+[0000.054s] C: EHLO desktop-o516mlp
+[0000.057s] S: 250-fake.smtp.local greets desktop-o516mlp
+[0000.058s] S: 250-PIPELINING
+[0000.058s] S: 250-SIZE 10485760
+[0000.058s] S: 250-8BITMIME
+[0000.058s] S: 250-ENHANCEDSTATUSCODES
+[0000.059s] S: 250-STARTTLS
+[0000.059s] S: 250 AUTH PLAIN LOGIN
+[0000.062s] C: STARTTLS
+[0000.063s] S: 220 2.0.0 Ready to start TLS
+[0000.183s] *  TLS established (Tls13, TLS_AES_256_GCM_SHA384); certificate subject: CN=localhost
+[0000.183s] C: EHLO desktop-o516mlp
+[0000.193s] S: 250-fake.smtp.local greets desktop-o516mlp
+[0000.193s] S: 250-PIPELINING
+[0000.193s] S: 250-SIZE 10485760
+[0000.193s] S: 250-8BITMIME
+[0000.193s] S: 250-ENHANCEDSTATUSCODES
+[0000.193s] S: 250 AUTH PLAIN LOGIN
+[0000.197s] C: AUTH LOGIN
+[0000.201s] S: 334 VXNlcm5hbWU6
+[0000.201s] C: <redacted>
+[0000.204s] S: 334 UGFzc3dvcmQ6
+[0000.205s] C: <redacted>
+[0000.206s] S: 235 2.7.0 Authentication successful
+[0000.210s] C: MAIL FROM:<engine@smtp-engine.local> SIZE=1723
+[0000.215s] S: 250 2.1.0 Sender OK
+[0000.217s] C: RCPT TO:<alice@example.test>
+[0000.223s] S: 250 2.1.5 Recipient OK
+[0000.223s] C: RCPT TO:<audit@example.test>
+[0000.230s] S: 250 2.1.5 Recipient OK
+[0000.230s] C: DATA
+[0000.240s] S: 354 Start mail input; end with <CRLF>.<CRLF>
+[0000.241s] C: <message content: 1723 bytes, dot-stuffed>
+[0000.293s] C: .
+[0000.299s] S: 250 2.0.0 OK queued as FAKE000001
+

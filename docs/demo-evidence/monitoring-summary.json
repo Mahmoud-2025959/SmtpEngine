@@ -1,0 +1,18 @@
+﻿{
+    "totalMessages":  45,
+    "queued":  0,
+    "processing":  0,
+    "pendingRetries":  0,
+    "accepted":  43,
+    "partiallyAccepted":  0,
+    "rejected":  1,
+    "failed":  0,
+    "unknown":  1,
+    "cancelled":  0,
+    "deadLettered":  0,
+    "activeDeadLetters":  0,
+    "totalAttempts":  47,
+    "averageAttemptDurationMilliseconds":  285.3,
+    "connectionFailures":  0,
+    "authenticationFailures":  0
+}

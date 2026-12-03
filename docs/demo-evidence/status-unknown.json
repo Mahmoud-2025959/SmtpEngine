@@ -1,0 +1,35 @@
+﻿{
+    "messageId":  "fe9b5706-5fcc-42a4-873b-6d92370bf7db",
+    "status":  "Unknown",
+    "statusDescription":  "The connection was lost after the message was submitted; the server may have accepted it. Review before retrying to avoid a duplicate.",
+    "isFinal":  true,
+    "attemptCount":  1,
+    "lastSmtpCode":  null,
+    "lastErrorCategory":  "UnknownOutcome",
+    "lastError":  "The connection failed after the message body was submitted and before the server\u0027s final reply. The server may have accepted the message, so it is not retried automatically.",
+    "createdAtUtc":  "2026-12-03T09:21:23.5687268Z",
+    "acceptedAtUtc":  null,
+    "nextAttemptAtUtc":  null,
+    "recipients":  [
+                       {
+                           "address":  "x@example.test",
+                           "kind":  "To",
+                           "status":  "Pending",
+                           "lastSmtpCode":  250,
+                           "lastSmtpResponse":  "2.1.5 Recipient OK"
+                       }
+                   ],
+    "attempts":  [
+                     {
+                         "attemptNumber":  1,
+                         "startedAtUtc":  "2026-12-03T09:21:23.8521744Z",
+                         "completedAtUtc":  "2026-12-03T09:21:23.9973294Z",
+                         "durationMilliseconds":  145,
+                         "outcome":  "Unknown",
+                         "errorCategory":  "UnknownOutcome",
+                         "smtpCode":  null,
+                         "smtpResponse":  null,
+                         "commitPointReached":  true
+                     }
+                 ]
+}

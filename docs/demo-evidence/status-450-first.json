@@ -1,0 +1,35 @@
+﻿{
+    "messageId":  "0a20a99d-daaa-4bde-87b9-0c1ec7803cba",
+    "status":  "RetryScheduled",
+    "statusDescription":  "A temporary failure occurred; another attempt is scheduled.",
+    "isFinal":  false,
+    "attemptCount":  1,
+    "lastSmtpCode":  450,
+    "lastErrorCategory":  "Transient",
+    "lastError":  "Temporary failure at Completed (450).",
+    "createdAtUtc":  "2026-12-03T09:21:04.3629196Z",
+    "acceptedAtUtc":  null,
+    "nextAttemptAtUtc":  "2026-12-03T09:21:09.8091387Z",
+    "recipients":  [
+                       {
+                           "address":  "busy@example.test",
+                           "kind":  "To",
+                           "status":  "Pending",
+                           "lastSmtpCode":  250,
+                           "lastSmtpResponse":  "2.1.5 Recipient OK"
+                       }
+                   ],
+    "attempts":  [
+                     {
+                         "attemptNumber":  1,
+                         "startedAtUtc":  "2026-12-03T09:21:04.6387176Z",
+                         "completedAtUtc":  "2026-12-03T09:21:04.8091387Z",
+                         "durationMilliseconds":  170,
+                         "outcome":  "TransientFailure",
+                         "errorCategory":  "Transient",
+                         "smtpCode":  450,
+                         "smtpResponse":  "4.2.0 Mailbox busy, try again later",
+                         "commitPointReached":  true
+                     }
+                 ]
+}
